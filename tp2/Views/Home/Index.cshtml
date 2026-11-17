@@ -1,0 +1,71 @@
+﻿@model IEnumerable<tp2.Models.Voiture>
+
+@{
+    ViewData["Title"] = "Catalogue des Véhicules";
+}
+
+<!-- Section Hero / Bannière -->
+<div class="p-5 mb-5 rounded-4 text-white text-center shadow-lg" style="background: linear-gradient(135deg, #0d6efd, #0dcaf0);">
+    <div class="container py-4">
+        <h1 class="display-4 fw-bold mb-3">Prenez la route en toute liberté</h1>
+        <p class="lead mb-4">Découvrez notre sélection de véhicules haut de gamme prêts à vous accompagner pour tous vos déplacements.</p>
+        <a href="#catalogue" class="btn btn-light btn-lg px-4 fw-semibold text-primary shadow-sm">Voir les véhicules</a>
+    </div>
+</div>
+
+<!-- Section Grille de Cartes -->
+<div class="container mb-5" id="catalogue">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Notre Catalogue</h2>
+        <p class="text-muted">Trouvez le modèle qui correspond à vos besoins</p>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning text-center py-4 rounded-4 shadow-sm" role="alert">
+            <h4 class="alert-heading fw-bold">Aucun véhicule disponible</h4>
+            <p class="mb-0">Désolé, aucun véhicule n'est enregistré pour le moment. Revenez ultérieurement.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var voiture in Model)
+            {
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <!-- En-tête de la carte : Nom et Catégorie -->
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h3 class="h5 fw-bold text-dark mb-0">@voiture.Marque @voiture.Modele</h3>
+                                @if (voiture.CategoryVoiture != null)
+                                {
+                                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold">
+                                        @voiture.CategoryVoiture.Libelle
+                                    </span>
+                                }
+                            </div>
+
+                            <!-- Informations complémentaires -->
+                            <p class="text-muted small mb-4">
+                                <i class="bi bi-tag-fill me-1"></i> Matricule : @voiture.Matricule <br>
+                                <i class="bi bi-calendar-event me-1"></i> Année : @voiture.Annee
+                            </p>
+
+                            <!-- Bas de carte : Tarif et Bouton d'action -->
+                            <div class="mt-auto">
+                                <div class="d-flex align-items-baseline mb-3">
+                                    <span class="fs-2 fw-bold text-success me-1">@string.Format("{0:C}", voiture.PrixJour)</span>
+                                    <span class="text-muted small">/ jour</span>
+                                </div>
+                                <a href="#" class="btn btn-primary w-100 py-2 fw-semibold rounded-pill shadow-sm">
+                                    Réserver ce véhicule
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
